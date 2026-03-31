@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Friends Slideshow</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .slideshow {
+            position: relative;
+            width: 90%;
+           max-width: 400px;
+           height: 500px;        /* fixed height */
+           margin: auto;
+          overflow: hidden;     /* hides extra parts */
+        }
+
+        img {
+            width: 100%;
+            border-radius: 20px;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        img.active {
+            opacity: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<h1>My Friends ❤️</h1>
+
+<div class="slideshow">
+    <img class="slide active" src="photo1.jpg">
+    <img class="slide" src="photo2.jpg">
+    <img class="slide" src="photo3.jpg">
+    <img class="slide" src="photo4.jpg">
+     <img class="slide" src="photo5.jpg">
+    <img class="slide" src="photo6.jpg">
+    <img class="slide" src="photo7.jpg">
+     <img class="slide" src="photo8.jpg">
+    <img class="slide" src="photo9.jpg">
+    <img class="slide" src="photo10.jpg">
+     <img class="slide" src="photo11.jpg">
+    <img class="slide" src="photo12.jpg">
+    <img class="slide" src="photo13.jpg"> 
+    <img class="slide" src="photo14.jpg">
+    <img class="slide" src="photo15.jpg">
+    <img class="slide" src="photo16.jpg">
+     <img class="slide" src="photo17.jpg">
+    <img class="slide" src="photo18.jpg">
+    <img class="slide" src="photo19.jpg">
+     <img class="slide" src="photo20.jpg">
+    <img class="slide" src="photo21.jpg">
+    <img class="slide" src="photo22.jpg">
+     <img class="slide" src="photo23.jpg">
+    <img class="slide" src="photo24.jpg">
+    <img class="slide" src="photo25.jpg">  
+</div>
+
+<audio id="music" loop autoplay>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let index = 0;
+let slides = document.getElementsByClassName("slide");
+let music = document.getElementById("music");
+
+function showSlide(i) {
+    for (let s of slides) s.classList.remove("active");
+    slides[i].classList.add("active");
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}
+
+// AUTO SLIDE
+setInterval(nextSlide, 3000);
+
+// 🔥 STOP MUSIC WHEN USER TOUCHES / CLICKS SCREEN
+document.body.addEventListener("click", () => {
+    music.pause();
+});
+
+document.body.addEventListener("touchstart", () => {
+    music.pause();
+});
+
+// 🔥 FIX: some browsers block autoplay → play on first touch
+document.body.addEventListener("click", () => {
+    music.play().catch(() => {});
+});
+</script>
+
+</body>
+</html>
